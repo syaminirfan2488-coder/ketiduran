@@ -6,7 +6,6 @@
 	qualify for boss loot together.
 ]]
 
-local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -193,7 +192,6 @@ function PartyService.Start()
 			onKick(player, target)
 		end
 	end)
-	local _ = Players
 end
 
 return PartyService

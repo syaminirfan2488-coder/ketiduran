@@ -86,16 +86,16 @@ local function showDetail(uid)
 	if def.Use then
 		local parts = {}
 		if def.Use.Heal then
-			table.insert(parts, string.format("Restores %d%% HP", def.Use.Heal * 100))
+			table.insert(parts, string.format("Restores %d%% HP", math.floor(def.Use.Heal * 100 + 0.5)))
 		end
 		if def.Use.Energy then
-			table.insert(parts, string.format("Restores %d%% energy", def.Use.Energy * 100))
+			table.insert(parts, string.format("Restores %d%% energy", math.floor(def.Use.Energy * 100 + 0.5)))
 		end
 		if def.Use.Stamina then
 			table.insert(parts, "Restores stamina")
 		end
 		if def.Use.Buff then
-			table.insert(parts, string.format("Grants a %ds buff", def.Use.Buff.Duration or 0))
+			table.insert(parts, string.format("Grants a %ds buff", math.floor(def.Use.Buff.Duration or 0)))
 		end
 		Kit.Label({ Text = table.concat(parts, ". "), TextSize = 14, TextColor3 = T.Good, AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = 20, Parent = detail })
 	end

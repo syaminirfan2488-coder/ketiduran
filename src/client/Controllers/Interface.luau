@@ -185,14 +185,13 @@ function Interface.Start()
 		end
 		C.Audio.Play("LevelUp")
 	end)
-	Remotes.Get("QuestComplete").OnClientEvent:Connect(function(id, text)
+	Remotes.Get("QuestComplete").OnClientEvent:Connect(function(id)
 		local Quests = require(Shared.Config.Quests)
 		local def = Quests.Get(id)
 		if modules.Feed then
 			modules.Feed.Banner("QUEST COMPLETE", def and def.Name or tostring(id), Kit.Theme.Good)
 		end
 		C.Audio.Play("Reward")
-		local _ = text
 	end)
 	Remotes.Get("OpenDialogue").OnClientEvent:Connect(function(payload)
 		if payload == nil then

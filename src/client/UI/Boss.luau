@@ -143,9 +143,8 @@ function Boss.Build(c)
 		TextStrokeTransparency = 0.3, Visible = false, Parent = c.Overlay })
 
 	introCard = Kit.Frame({ Name = "BossIntro", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Visible = false, Parent = c.Overlay })
-	local top = Kit.Frame({ BackgroundColor3 = Color3.new(0, 0, 0), Size = UDim2.new(1, 0, 0.12, 0), Parent = introCard })
-	local bottom = Kit.Frame({ BackgroundColor3 = Color3.new(0, 0, 0), Size = UDim2.new(1, 0, 0.12, 0), Position = UDim2.fromScale(0, 0.88), Parent = introCard })
-	local _top, _bottom = top, bottom
+	Kit.Frame({ BackgroundColor3 = Color3.new(0, 0, 0), Size = UDim2.new(1, 0, 0.12, 0), Parent = introCard })
+	Kit.Frame({ BackgroundColor3 = Color3.new(0, 0, 0), Size = UDim2.new(1, 0, 0.12, 0), Position = UDim2.fromScale(0, 0.88), Parent = introCard })
 	Kit.Label({ Name = "BossName", Font = Kit.FontBlack, TextSize = 54, TextXAlignment = Enum.TextXAlignment.Left, Size = UDim2.new(0.8, 0, 0, 60),
 		Position = UDim2.new(0.06, 0, 0.62, 0), TextColor3 = Color3.fromRGB(255, 235, 235), TextStrokeTransparency = 0.3, Parent = introCard })
 	Kit.Label({ Name = "BossTitle", Font = Kit.FontBold, TextSize = 22, Size = UDim2.new(0.8, 0, 0, 28), Position = UDim2.new(0.06, 0, 0.62, 62),

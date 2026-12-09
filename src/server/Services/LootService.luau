@@ -10,7 +10,6 @@
 	through GiveBundle().
 ]]
 
-local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -203,7 +202,6 @@ function LootService.Init(registry)
 			table.insert(equipmentByLevel, { Id = id, Level = def.Level, Rarity = def.Rarity })
 		end
 	end
-	local _ = Players
 end
 
 return LootService

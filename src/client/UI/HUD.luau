@@ -36,17 +36,23 @@ local function refreshMenuHints()
 	end
 end
 
+-- Buffs granted by consumables (Items.luau) rather than abilities
+local ITEM_BUFFS = {
+	fury = { Name = "Fury", Color = Color3.fromRGB(255, 120, 90) },
+	iron = { Name = "Iron Skin", Color = Color3.fromRGB(160, 190, 220) },
+}
+
 local function refreshBuffs()
 	Kit.Clear(buffRow, true)
 	local now = os.time()
 	for name, value in pairs(player:GetAttributes()) do
 		if string.sub(name, 1, 5) == "Buff_" and typeof(value) == "number" and value > now then
 			local id = string.sub(name, 6)
-			local def = Abilities.Get(id)
+			local def = Abilities.Get(id) or ITEM_BUFFS[id]
 			local chip = Kit.Frame({ Size = UDim2.fromOffset(0, 22), AutomaticSize = Enum.AutomaticSize.X, BackgroundColor3 = T.Panel2, Parent = buffRow })
 			Kit.corner(chip, 6)
 			Kit.pad(chip, 2, 8)
-			Kit.Label({ Text = string.format("%s %ds", def and def.Name or id, value - now), TextSize = 12, Font = Kit.FontBold,
+			Kit.Label({ Text = string.format("%s %ds", def and def.Name or id, math.max(0, math.floor(value - now))), TextSize = 12, Font = Kit.FontBold,
 				TextColor3 = def and def.Color or T.Accent, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, 18), TextWrapped = false, Parent = chip })
 		end
 	end
@@ -129,7 +135,7 @@ function HUD.Start()
 			setHP(humanoid.MaxHealth > 0 and hp / humanoid.MaxHealth or 0, string.format("%s / %s", Kit.Number(hp), Kit.Number(humanoid.MaxHealth)))
 		end
 		local energy, maxEnergy = player:GetAttribute("Energy") or 0, player:GetAttribute("MaxEnergy") or 100
-		setEnergy(energy / math.max(1, maxEnergy), string.format("%d / %d", energy, maxEnergy))
+		setEnergy(energy / math.max(1, maxEnergy), string.format("%d / %d", math.floor(energy), math.floor(maxEnergy)))
 		local stamina, maxStamina = player:GetAttribute("Stamina") or 0, player:GetAttribute("MaxStamina") or 100
 		setStamina(stamina / math.max(1, maxStamina))
 		local xp, xpNext = player:GetAttribute("XP") or 0, player:GetAttribute("XPNext") or 1

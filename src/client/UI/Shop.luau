@@ -77,10 +77,12 @@ local function refresh()
 				local affordable = profile.gold >= item.price
 				local levelOk = profile.level >= (def.Level or 1)
 				local subtitle = string.format("Lv %d %s  ·  %s", def.Level or 1, def.Type == "Equipment" and def.Slot or def.Type, statSummary(def))
+				if not levelOk then
+					subtitle ..= "  ·  needs a higher level to use"
+				end
 				row(i, def, def.Name, subtitle, string.format("Buy  %s g", Kit.Number(item.price)), Color3.fromRGB(70, 120, 70), function()
 					Remotes.Get("BuyItem"):FireServer(current.shop, item.id, 1)
 				end, not affordable)
-				local _ = levelOk
 			end
 		end
 	elseif tab == "Sell" then

@@ -268,7 +268,6 @@ local function onDodge(player, direction)
 		S.PlayerService.ApplyMovement(player)
 	end
 	broadcastCombat({ k = "Dodge", p = player }, player)
-	local _ = direction
 end
 
 local function onBlock(player, enabled)
