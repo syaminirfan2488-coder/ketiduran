@@ -286,8 +286,12 @@ local function retry(label, fn)
 		end
 		lastErr = a
 		warn(string.format("[DataService] %s failed (attempt %d): %s", label, attempt, tostring(a)))
-		if string.find(tostring(a), "StudioAccessToApisNotAllowed", 1, true)
-			or string.find(tostring(a), "403", 1, true) then
+		-- Only an unpublished / API-disabled Studio session is a permanent failure.
+		-- In live servers every error is retried (a transient error must never
+		-- disable saving for everyone on the server).
+		local message = tostring(a)
+		if RunService:IsStudio() and (string.find(message, "StudioAccessToApisNotAllowed", 1, true)
+			or string.find(message, "403", 1, true)) then
 			storeAvailable = false
 			break
 		end
@@ -330,6 +334,21 @@ local function loadProfile(player)
 		task.wait(5) -- the previous server is probably still saving; wait for it
 	end
 	return nil, "locked"
+end
+
+-- Clears our session lock without touching the saved profile (used when the
+-- player leaves before their profile finished loading).
+local function releaseLockOnly(player)
+	local key = keyFor(player)
+	retry("Unlock " .. key, function()
+		return store:UpdateAsync(key, function(old)
+			if not old or not old.lock or old.lock.job ~= game.JobId then
+				return nil -- not ours; leave it alone
+			end
+			old.lock = nil
+			return old
+		end)
+	end)
 end
 
 local function saveProfile(player, release)
@@ -395,6 +414,9 @@ end
 function DataService.LoadAsync(player)
 	local data, status = loadProfile(player)
 	if not player.Parent then
+		if status == "ok" then
+			task.spawn(releaseLockOnly, player)
+		end
 		return nil
 	end
 	local persistent = true

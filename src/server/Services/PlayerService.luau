@@ -650,6 +650,9 @@ function PlayerService.Start()
 	Remotes.Get("AllocateStat").OnServerEvent:Connect(onAllocateStat)
 
 	Remotes.Get("GetProfile").OnServerInvoke = function(player)
+		if not RateLimiter.Check(player, "GetProfile", 0.5, 3) then
+			return nil
+		end
 		return S.DataService.Get(player)
 	end
 

@@ -19,7 +19,8 @@
       "$properties": {
         "EnableMouseLockOption": false,
         "CharacterWalkSpeed": 16,
-        "CharacterJumpPower": 50
+        "CharacterJumpPower": 50,
+        "CharacterUseJumpPower": true
       },
       "StarterPlayerScripts": {
         "$className": "StarterPlayerScripts",
