@@ -373,8 +373,6 @@ function PlayerService.AddXP(player, amount)
 			Remotes.Get("CombatFX"):FireAllClients({ k = "LevelUp", p = player })
 		end
 		S.QuestService.OnLevel(player)
-	else
-		player:SetAttribute("XP", profile.xp)
 	end
 	player:SetAttribute("XP", profile.xp)
 	dirty[player] = true
