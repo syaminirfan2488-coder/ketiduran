@@ -54,6 +54,7 @@ Remotes.Events = {
 	"PerfectDodge",
 	"AbilityAck",
 	"QuestComplete",
+	"OpenMap",
 	"EnemyFX", -- telegraphs must never be dropped, so this one is reliable
 	"AbilityFX",
 }

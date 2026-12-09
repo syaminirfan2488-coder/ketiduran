@@ -172,4 +172,13 @@ function Formulas.QuestGold(level, factor)
 	return math.floor((40 + level * 18) * (factor or 1))
 end
 
+-- Cost to enhance an item from +enh to +enh+1 (gold, material quantity).
+-- The material id comes from Items.EnhanceMaterial(def.Level).
+function Formulas.EnhanceCost(itemDef, enh)
+	local base = math.max(itemDef.Price or 50, 50)
+	local gold = math.floor(base * 0.2 * (enh + 1) ^ 1.35 + itemDef.Level * 12)
+	local qty = 1 + math.floor(enh / 2)
+	return gold, qty
+end
+
 return Formulas

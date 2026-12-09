@@ -219,7 +219,43 @@ function DataService.Sanitize(data)
 		data.quests.tracked = ""
 	end
 
-	if not Regions.Waystones[data.checkpoint] then
+	-- World progress maps: keep only known ids with value true
+	local knownShards = {}
+	for _, region in ipairs(Regions.List) do
+		for _, shard in ipairs(region.Shards) do
+			knownShards[shard.Id] = true
+		end
+	end
+	local function cleanMap(map, valid)
+		local out = {}
+		if typeof(map) == "table" then
+			for id, value in pairs(map) do
+				if typeof(id) == "string" and value == true and valid(id) then
+					out[id] = true
+				end
+			end
+		end
+		return out
+	end
+	data.waystones = cleanMap(data.waystones, function(id)
+		return Regions.Waystones[id] ~= nil
+	end)
+	data.waystones[Regions.StartWaystone] = true
+	data.shards = cleanMap(data.shards, function(id)
+		return knownShards[id] == true
+	end)
+	data.discovered = cleanMap(data.discovered, function(id)
+		return Regions.ById[id] ~= nil
+	end)
+	local kills = {}
+	for id, value in pairs(data.bossKills) do
+		if typeof(id) == "string" and typeof(value) == "number" and value >= 0 then
+			kills[id] = math.floor(value)
+		end
+	end
+	data.bossKills = kills
+
+	if not Regions.Waystones[data.checkpoint] or not data.waystones[data.checkpoint] then
 		data.checkpoint = Regions.StartWaystone
 	end
 	local vfx = data.settings.vfx
