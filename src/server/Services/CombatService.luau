@@ -95,7 +95,7 @@ function CombatService.DamageEnemy(player, enemy, mult, info)
 	local variance = 1 + rng:NextNumber(-COMBAT.DamageVariance, COMBAT.DamageVariance)
 	local crit = rng:NextNumber() < (stats.CritChance + (info.CritBonus or 0))
 	local raw = scale * mult * variance * (crit and stats.CritDamage or 1)
-	local amount = raw * Formulas.Mitigation(enemy.Defense)
+	local amount = raw * Formulas.Mitigation(enemy.Defense, enemy.Level)
 
 	local dealt, killed = enemy:TakeDamage(amount, player, {
 		Kind = info.Kind,
@@ -361,7 +361,7 @@ function CombatService.DamagePlayer(player, amount, info)
 	-- 3. Mitigation
 	local stats = S.PlayerService.GetStats(player)
 	if stats then
-		amount *= Formulas.Mitigation(stats.Defense) * (1 - stats.DamageReduction)
+		amount *= Formulas.Mitigation(stats.Defense, player:GetAttribute("Level") or 1) * (1 - stats.DamageReduction)
 	end
 	amount = math.max(1, math.floor(amount))
 	humanoid:TakeDamage(amount)

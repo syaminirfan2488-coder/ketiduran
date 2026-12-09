@@ -18,10 +18,16 @@ function Formulas.XPToNext(level)
 	return math.floor(60 * level ^ 1.35 + 40)
 end
 
--- Damage multiplier from a defense value (diminishing returns, never below 15 %)
-function Formulas.Mitigation(defense)
+--[[
+	Damage multiplier from a defense value (diminishing returns, never below 15 %).
+	Defense is rated against the defender's own level (K = 60 + 9 * level), so
+	gear keeps the same relative value from level 1 to 100 instead of making
+	high-level players nearly immune. Tuned with tools/balance_sim.py.
+]]
+function Formulas.Mitigation(defense, level)
 	defense = math.max(0, defense)
-	return math.max(0.15, 100 / (100 + defense))
+	local k = 60 + 9 * math.max(1, level or 1)
+	return math.max(0.15, k / (k + defense))
 end
 
 local STAT_DEFAULTS = {
@@ -136,7 +142,7 @@ end
 ]]
 function Formulas.EnemyStats(level, tierName, hpMult)
 	local tier = GameConfig.Tiers[tierName] or GameConfig.Tiers.Normal
-	local hp = (70 + level * 38 + level ^ 1.55 * 2.2) * tier.HP * (hpMult or 1)
+	local hp = (105 + level * 50 + level ^ 1.55 * 3) * tier.HP * (hpMult or 1)
 	local damage = (7 + level * 2.6 + level ^ 1.3 * 0.25) * tier.Damage
 	local defense = level * 1.4
 	return {
