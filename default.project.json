@@ -3,31 +3,37 @@
   "tree": {
     "$className": "DataModel",
     "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
       "Shared": {
         "$path": "src/shared"
       }
     },
     "ServerScriptService": {
+      "$className": "ServerScriptService",
       "Server": {
         "$path": "src/server"
       }
     },
     "StarterPlayer": {
+      "$className": "StarterPlayer",
       "$properties": {
         "EnableMouseLockOption": false,
         "CharacterWalkSpeed": 16,
         "CharacterJumpPower": 50
       },
       "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
         "Client": {
           "$path": "src/client"
         }
       },
       "StarterCharacterScripts": {
+        "$className": "StarterCharacterScripts",
         "$path": "src/character"
       }
     },
     "Workspace": {
+      "$className": "Workspace",
       "$properties": {
         "StreamingEnabled": true,
         "Gravity": 196.2,
@@ -37,6 +43,7 @@
       }
     },
     "Lighting": {
+      "$className": "Lighting",
       "$properties": {
         "Technology": "Future",
         "Brightness": 2.4,
@@ -45,8 +52,15 @@
       }
     },
     "Players": {
+      "$className": "Players",
       "$properties": {
         "CharacterAutoLoads": false
+      }
+    },
+    "SoundService": {
+      "$className": "SoundService",
+      "$properties": {
+        "RespectFilteringEnabled": true
       }
     }
   }

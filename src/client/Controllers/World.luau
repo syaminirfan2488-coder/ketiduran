@@ -26,8 +26,8 @@ local C
 
 local AMBIENT = {
 	Fireflies = { Color = Color3.fromRGB(255, 240, 150), Rate = 6, Size = 0.25, Speed = 0.6, Light = 1 },
-	SeaSpray = { Color = Color3.fromRGB(230, 245, 255), Rate = 8, Size = 0.2, Speed = 1.2, Light = 0.3 },
-	Leaves = { Color = Color3.fromRGB(150, 210, 120), Rate = 7, Size = 0.35, Speed = 1, Light = 0 },
+	Gulls = { Color = Color3.fromRGB(230, 245, 255), Rate = 8, Size = 0.2, Speed = 1.2, Light = 0.3 },
+	Spores = { Color = Color3.fromRGB(170, 255, 170), Rate = 7, Size = 0.35, Speed = 1, Light = 0 },
 	Dust = { Color = Color3.fromRGB(240, 220, 170), Rate = 8, Size = 0.18, Speed = 0.5, Light = 0.2 },
 	Embers = { Color = Color3.fromRGB(255, 130, 40), Rate = 16, Size = 0.22, Speed = 2.5, Light = 1 },
 	Snow = { Color = Color3.fromRGB(255, 255, 255), Rate = 30, Size = 0.3, Speed = 3, Light = 0.2 },
